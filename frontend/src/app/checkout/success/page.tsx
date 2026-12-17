@@ -1,0 +1,4 @@
+"use client";
+import {Suspense} from "react";import {useSearchParams} from "next/navigation";import Link from "next/link";
+function Content(){const q=useSearchParams();return <main className="grid min-h-screen place-items-center bg-slate-50 p-5"><section className="rounded-2xl bg-white p-10 text-center shadow"><div className="text-5xl text-green-600">✓</div><h1 className="mt-4 text-2xl font-black">Order placed successfully</h1><p className="mt-2 text-slate-600">Order ID: {q.get("order")}</p><Link href="/dashboard/my-orders" className="mt-6 inline-block rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">View my orders</Link></section></main>}
+export default function Page(){return <Suspense fallback={<p>Loading...</p>}><Content/></Suspense>}
